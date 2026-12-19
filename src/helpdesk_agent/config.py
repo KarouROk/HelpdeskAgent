@@ -16,10 +16,8 @@ class Settings:
     ollama_host: str = DEFAULT_OLLAMA_HOST
 
     @classmethod
-    def from_environment(cls) -> "Settings":
+    def from_environment(cls) -> Settings:
         return cls(
             model=os.getenv("HELPDESK_MODEL", DEFAULT_MODEL).strip(),
-            ollama_host=os.getenv(
-                "HELPDESK_OLLAMA_HOST", DEFAULT_OLLAMA_HOST
-            ).strip(),
+            ollama_host=os.getenv("HELPDESK_OLLAMA_HOST", DEFAULT_OLLAMA_HOST).strip(),
         )

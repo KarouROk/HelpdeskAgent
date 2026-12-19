@@ -7,15 +7,18 @@ import platform
 import shutil
 import subprocess
 
+from helpdesk_agent.ai.types import ToolDefinition
+
 from .base import DiagnosticTool, ToolError
 from .validators import validate_host
-from helpdesk_agent.ai.types import ToolDefinition
 
 COMMAND_TIMEOUT_SECONDS = 12
 MAX_COMMAND_OUTPUT = 4_000
 
 
-def _run_fixed_command(arguments: list[str], timeout: float) -> subprocess.CompletedProcess[str]:
+def _run_fixed_command(
+    arguments: list[str], timeout: float
+) -> subprocess.CompletedProcess[str]:
     """Run a fixed executable with an argument list; shell execution is never used."""
     try:
         return subprocess.run(
@@ -29,7 +32,9 @@ def _run_fixed_command(arguments: list[str], timeout: float) -> subprocess.Compl
     except subprocess.TimeoutExpired as exc:
         raise ToolError("The network diagnostic timed out.") from exc
     except OSError as exc:
-        raise ToolError("The required network diagnostic command is unavailable.") from exc
+        raise ToolError(
+            "The required network diagnostic command is unavailable."
+        ) from exc
 
 
 def ping(host: str) -> str:
@@ -99,11 +104,16 @@ def build_network_tools() -> tuple[DiagnosticTool, ...]:
         DiagnosticTool(
             definition=ToolDefinition(
                 name="ping",
-                description="Test basic network reachability to a hostname or IP address.",
+                description=(
+                    "Test basic network reachability to a hostname or IP address."
+                ),
                 parameters={
                     "type": "object",
                     "properties": {
-                        "host": {"type": "string", "description": "Hostname or IP address."}
+                        "host": {
+                            "type": "string",
+                            "description": "Hostname or IP address.",
+                        }
                     },
                     "required": ["host"],
                     "additionalProperties": False,
@@ -118,7 +128,10 @@ def build_network_tools() -> tuple[DiagnosticTool, ...]:
                 parameters={
                     "type": "object",
                     "properties": {
-                        "host": {"type": "string", "description": "Hostname to resolve."}
+                        "host": {
+                            "type": "string",
+                            "description": "Hostname to resolve.",
+                        }
                     },
                     "required": ["host"],
                     "additionalProperties": False,

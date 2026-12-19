@@ -8,6 +8,7 @@ import stat
 from pathlib import Path
 
 from helpdesk_agent.ai.types import ToolDefinition
+
 from .base import DiagnosticTool, ToolError
 
 DEFAULT_LOG_ROOTS = (
@@ -40,7 +41,11 @@ def read_log_file(
 ) -> str:
     if not isinstance(path, str) or not path:
         raise ToolError("A log file path is required.")
-    if not isinstance(lines, int) or isinstance(lines, bool) or not 1 <= lines <= MAX_LOG_LINES:
+    if (
+        not isinstance(lines, int)
+        or isinstance(lines, bool)
+        or not 1 <= lines <= MAX_LOG_LINES
+    ):
         raise ToolError(f"Line count must be between 1 and {MAX_LOG_LINES}.")
 
     candidate = Path(path).expanduser()
@@ -49,7 +54,11 @@ def read_log_file(
 
     try:
         resolved = candidate.resolve(strict=True)
-        resolved_roots = [root.expanduser().resolve(strict=True) for root in log_roots if root.exists()]
+        resolved_roots = [
+            root.expanduser().resolve(strict=True)
+            for root in log_roots
+            if root.exists()
+        ]
     except (OSError, RuntimeError) as exc:
         raise ToolError("Log path does not exist or cannot be resolved.") from exc
 
@@ -87,7 +96,11 @@ def read_log_file(
     sanitized = _redact("\n".join(selected_lines))
     if not sanitized.strip():
         return f"No text log content was found in {resolved.name}."
-    prefix = "[Earlier content omitted; showing bounded tail.]\n" if file_stat.st_size > MAX_LOG_BYTES else ""
+    prefix = (
+        "[Earlier content omitted; showing bounded tail.]\n"
+        if file_stat.st_size > MAX_LOG_BYTES
+        else ""
+    )
     return f"Log file: {resolved.name}\n{prefix}{sanitized}"
 
 
@@ -103,7 +116,10 @@ def build_log_tool(log_roots: tuple[Path, ...] = DEFAULT_LOG_ROOTS) -> Diagnosti
             parameters={
                 "type": "object",
                 "properties": {
-                    "path": {"type": "string", "description": "Absolute path to an allowlisted log file."},
+                    "path": {
+                        "type": "string",
+                        "description": "Absolute path to an allowlisted log file.",
+                    },
                     "lines": {
                         "type": "integer",
                         "minimum": 1,

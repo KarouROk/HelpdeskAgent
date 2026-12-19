@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from typing import Protocol
 
 
-class PermissionLevel(str, Enum):
+class PermissionLevel(StrEnum):
     READ_ONLY = "read_only"
     MODIFIES_SYSTEM = "modifies_system"
 

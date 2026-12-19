@@ -46,7 +46,7 @@ uv run helpdesk-agent
 - Persistent conversation history across multiple messages.
 - Interactive follow-up questions without restarting the agent.
 - `/reset` to start a new conversation.
-- `/exit` or `/quit` to close the session.
+- `/exit` or `/quit` (or Ctrl-D) to close the session.
 - One-shot and interactive execution modes.
 
 Other examples:

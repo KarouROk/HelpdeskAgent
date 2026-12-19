@@ -12,6 +12,10 @@ def build_default_registry(
     log_roots: tuple[Path, ...] = DEFAULT_LOG_ROOTS,
 ) -> ToolRegistry:
     registry = ToolRegistry()
-    for tool in (*build_network_tools(), *build_system_tools(), build_log_tool(log_roots)):
+    for tool in (
+        *build_network_tools(),
+        *build_system_tools(),
+        build_log_tool(log_roots),
+    ):
         registry.register(tool)
     return registry

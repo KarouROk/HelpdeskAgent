@@ -1,4 +1,3 @@
-
 """Command-line interface for HelpdeskAgent."""
 
 from __future__ import annotations
@@ -64,7 +63,12 @@ def _interactive_session(agent: Agent) -> None:
 
     while True:
         try:
-            user_input = input("You: ").strip()
+            try:
+                user_input = input("You: ").strip()
+            except EOFError:
+                # Ctrl-D ends the session like /exit.
+                print("\nGoodbye!")
+                break
 
             if not user_input:
                 continue
@@ -132,6 +136,11 @@ def main(argv: list[str] | None = None) -> None:
             "Check that Ollama is installed, running, and has the requested model.",
             file=sys.stderr,
         )
+        raise SystemExit(2) from exc
+
+    except ValueError as exc:
+        # Invalid one-shot input, such as a prompt over the length limit.
+        print(f"Error: {exc}", file=sys.stderr)
         raise SystemExit(2) from exc
 
     except KeyboardInterrupt:

@@ -4,12 +4,16 @@ from helpdesk_agent.tools.base import ToolError
 from helpdesk_agent.tools.validators import validate_absolute_directory, validate_host
 
 
-@pytest.mark.parametrize("host", ["example.com", "localhost", "192.0.2.4", "2001:db8::1"])
+@pytest.mark.parametrize(
+    "host", ["example.com", "localhost", "192.0.2.4", "2001:db8::1"]
+)
 def test_validate_host_accepts_hostname_and_ip(host):
     assert validate_host(host)
 
 
-@pytest.mark.parametrize("host", ["", " example.com", "example.com ", "bad;whoami", "-bad.example", "a..b"])
+@pytest.mark.parametrize(
+    "host", ["", " example.com", "example.com ", "bad;whoami", "-bad.example", "a..b"]
+)
 def test_validate_host_rejects_unsafe_input(host):
     with pytest.raises(ToolError):
         validate_host(host)

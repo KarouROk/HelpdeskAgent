@@ -32,7 +32,10 @@ def test_top_processes_executes_fixed_ps_command(monkeypatch):
         return subprocess.CompletedProcess(
             arguments,
             0,
-            stdout="  10  1  70.0  2.0  00:01 python worker\n  11  1  15.0  1.0  00:02 Finder\n",
+            stdout=(
+                "  10  1  70.0  2.0  00:01 python worker\n"
+                "  11  1  15.0  1.0  00:02 Finder\n"
+            ),
             stderr="",
         )
 

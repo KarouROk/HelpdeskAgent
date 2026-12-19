@@ -7,6 +7,7 @@ import shutil
 import subprocess
 
 from helpdesk_agent.ai.types import ToolDefinition
+
 from .base import DiagnosticTool, ToolError
 from .validators import validate_absolute_directory
 
@@ -33,7 +34,9 @@ def top_processes(limit: int = 10) -> str:
         raise ToolError("Process limit must be an integer between 1 and 20.")
 
     if platform.system() not in {"Darwin", "Linux"}:
-        raise ToolError(f"Process inspection is not configured for {platform.system()}.")
+        raise ToolError(
+            f"Process inspection is not configured for {platform.system()}."
+        )
     executable = shutil.which("ps")
     if executable is None:
         raise ToolError("The ps command is unavailable.")
@@ -67,8 +70,11 @@ def top_processes(limit: int = 10) -> str:
         except ValueError:
             continue
         entries.append(
-            (cpu, f"PID {pid} | PPID {ppid} | CPU {cpu:.1f}% | MEM {memory:.1f}% | "
-                  f"ELAPSED {elapsed} | {command}")
+            (
+                cpu,
+                f"PID {pid} | PPID {ppid} | CPU {cpu:.1f}% | MEM {memory:.1f}% | "
+                f"ELAPSED {elapsed} | {command}",
+            )
         )
 
     entries.sort(key=lambda item: item[0], reverse=True)
@@ -84,7 +90,9 @@ def build_system_tools() -> tuple[DiagnosticTool, ...]:
         DiagnosticTool(
             definition=ToolDefinition(
                 name="disk_usage",
-                description="Read total, used, and available disk space for a directory.",
+                description=(
+                    "Read total, used, and available disk space for a directory."
+                ),
                 parameters={
                     "type": "object",
                     "properties": {
@@ -101,7 +109,9 @@ def build_system_tools() -> tuple[DiagnosticTool, ...]:
         DiagnosticTool(
             definition=ToolDefinition(
                 name="top_processes",
-                description="List a bounded number of running processes, ordered by CPU usage.",
+                description=(
+                    "List a bounded number of running processes, ordered by CPU usage."
+                ),
                 parameters={
                     "type": "object",
                     "properties": {

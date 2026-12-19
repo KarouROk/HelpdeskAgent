@@ -12,7 +12,9 @@ def test_ping_uses_fixed_argument_list_and_no_shell(monkeypatch):
     def fake_run(arguments, **kwargs):
         captured["arguments"] = arguments
         captured.update(kwargs)
-        return subprocess.CompletedProcess(arguments, 0, stdout="4 packets transmitted", stderr="")
+        return subprocess.CompletedProcess(
+            arguments, 0, stdout="4 packets transmitted", stderr=""
+        )
 
     monkeypatch.setattr(network.shutil, "which", lambda _: "/sbin/ping")
     monkeypatch.setattr(network.platform, "system", lambda: "Darwin")
@@ -20,7 +22,14 @@ def test_ping_uses_fixed_argument_list_and_no_shell(monkeypatch):
     output = network.ping("example.com")
 
     assert "4 packets" in output
-    assert captured["arguments"] == ["/sbin/ping", "-c", "4", "-W", "1500", "example.com"]
+    assert captured["arguments"] == [
+        "/sbin/ping",
+        "-c",
+        "4",
+        "-W",
+        "1500",
+        "example.com",
+    ]
     assert captured["shell"] is False
     assert captured["timeout"] == network.COMMAND_TIMEOUT_SECONDS
 

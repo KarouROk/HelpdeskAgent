@@ -44,9 +44,7 @@ def test_agent_executes_tool_then_sends_result_back_to_provider():
     registry = make_registry()
     provider = FakeProvider(
         [
-            LLMResponse(
-                tool_calls=(ToolCall("echo_check", {"value": "disk"}),)
-            ),
+            LLMResponse(tool_calls=(ToolCall("echo_check", {"value": "disk"}),)),
             LLMResponse(content="The check completed: checked:disk."),
         ]
     )
@@ -54,7 +52,10 @@ def test_agent_executes_tool_then_sends_result_back_to_provider():
     result = agent.run("Check disk")
     assert result == "The check completed: checked:disk."
     second_messages, _ = provider.requests[1]
-    assert any(message.role == "tool" and "checked:disk" in message.content for message in second_messages)
+    assert any(
+        message.role == "tool" and "checked:disk" in message.content
+        for message in second_messages
+    )
 
 
 def test_agent_rejects_model_tool_calls_not_in_registry():
@@ -68,9 +69,7 @@ def test_agent_rejects_model_tool_calls_not_in_registry():
     result = Agent(provider, registry, ToolDispatcher(registry)).run("Do something")
     assert result == "That request was rejected."
     tool_messages = [
-        message
-        for message in provider.requests[1][0]
-        if message.role == "tool"
+        message for message in provider.requests[1][0] if message.role == "tool"
     ]
     assert "not registered" in tool_messages[0].content
 
@@ -78,8 +77,7 @@ def test_agent_rejects_model_tool_calls_not_in_registry():
 def test_agent_stops_at_configured_iteration_limit():
     registry = make_registry()
     provider = FakeProvider(
-        [LLMResponse(tool_calls=(ToolCall("echo_check", {"value": "x"}),))]
-        * 2
+        [LLMResponse(tool_calls=(ToolCall("echo_check", {"value": "x"}),))] * 2
     )
     agent = Agent(provider, registry, ToolDispatcher(registry), max_iterations=2)
     result = agent.run("Repeat check")
@@ -121,12 +119,12 @@ def test_agent_enforces_total_tool_output_budget():
             handler=large_output,
         )
     )
-    calls = tuple(
-        ToolCall("large_output", {"value": str(index)})
-        for index in range(5)
-    )
+    calls = tuple(ToolCall("large_output", {"value": str(index)}) for index in range(5))
     provider = FakeProvider(
-        [LLMResponse(tool_calls=calls), LLMResponse(content="Finished with bounded output.")]
+        [
+            LLMResponse(tool_calls=calls),
+            LLMResponse(content="Finished with bounded output."),
+        ]
     )
     result = Agent(provider, registry, ToolDispatcher(registry)).run("Run checks")
     assert result == "Finished with bounded output."

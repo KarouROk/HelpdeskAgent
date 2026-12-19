@@ -51,9 +51,7 @@ def test_dispatcher_rejects_invalid_arguments_without_execution():
 def test_dispatcher_rejects_missing_required_argument():
     registry = ToolRegistry()
     registry.register(make_tool())
-    result = ToolDispatcher(registry).execute(
-        ToolCall(name="say_hello", arguments={})
-    )
+    result = ToolDispatcher(registry).execute(ToolCall(name="say_hello", arguments={}))
     assert result.success is False
 
 
@@ -98,7 +96,11 @@ def test_output_is_bounded():
         definition=ToolDefinition(
             name="long_output",
             description="Long output.",
-            parameters={"type": "object", "properties": {}, "additionalProperties": False},
+            parameters={
+                "type": "object",
+                "properties": {},
+                "additionalProperties": False,
+            },
         ),
         handler=lambda: "x" * 100,
     )
